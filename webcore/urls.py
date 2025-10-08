@@ -29,6 +29,9 @@ urlpatterns = [
     path('message_custom/', message_custom, name='message_custom'),
     path('signing_list/', signing_list, name='signing_list'),
 
+    path('upload/', upload_photo, name='upload_photo'),
+    path('photos/', photo_list, name='photo_list'),
+
 
 ]
 

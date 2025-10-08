@@ -114,3 +114,58 @@ def signing_list(request):
         <b>Unpacked list:</b> {unpacked}
     """)
 
+
+from django.shortcuts import render, redirect
+from django.core.files import File
+from .models import Photo
+from .forms import PhotoForm
+from PIL import Image
+import os
+def upload_photo(request):
+    if request.method == 'POST':
+        form = PhotoForm(request.POST, request.FILES)
+        if form.is_valid():
+            uploaded_file = request.FILES['image']
+
+            # 🧱 Низкоуровневое сохранение
+            path = os.path.join('media/uploads', uploaded_file.name)
+            with open(path, 'wb+') as destination:
+                for chunk in uploaded_file.chunks():
+                    destination.write(chunk)
+
+            # Сохраняем запись в базе
+            photo = Photo(image='uploads/' + uploaded_file.name)
+            photo.save()
+
+            return redirect('photo_list')
+    else:
+        form = PhotoForm()
+
+    return render(request, 'upload_photo.html', {'form': form})
+
+
+def photo_list(request):
+    photos = Photo.objects.all()
+    return render(request, 'webcore/photo_list.html', {'photos': photos})
+
+
+def upload_photo(request):
+    if request.method == "POST" and request.FILES.get("image"):
+        uploaded_file = request.FILES["image"]
+
+        upload_dir = os.path.join("media", "uploads")
+        os.makedirs(upload_dir, exist_ok=True)
+        path = os.path.join(upload_dir, uploaded_file.name)
+
+        with open(path, "wb+") as destination:
+            for chunk in uploaded_file.chunks():
+                destination.write(chunk)
+
+        photo = Photo(image=f"uploads/{uploaded_file.name}")
+        photo.save()
+
+        return redirect("photo_list")
+
+    return render(request, "webcore/upload_photo.html")
+
+

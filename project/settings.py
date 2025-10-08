@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 from django.contrib.messages import constants as message_constants
+import os
 
 
 from django.conf.global_settings import LOGIN_URL, CACHE_MIDDLEWARE_ALIAS, SESSION_ENGINE, SESSION_CACHE_ALIAS
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     'tailwind',
     'theme',
     'easy_thumbnails',
+    'sorl.thumbnail',
     # 'django_cleanup.apps.CleanupConfig'
 ]
 
@@ -239,8 +241,8 @@ PRECISE_BBCODE={
     'BBCODE_ALLOW_SMILIES':True,
     'SMILIES_UPLOAD_TO':'precise_bbcode/smilies',
 }
-MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
 SESSION_COOKIE_NAME = "sessionid"

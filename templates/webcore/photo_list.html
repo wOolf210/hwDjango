@@ -1,0 +1,9 @@
+<h1>Загруженные фото</h1>
+
+{% for photo in photos %}
+  <img src="{{ photo.image.url }}" width="200"><br>
+{% empty %}
+  <p>Нет загруженных фото.</p>
+{% endfor %}
+
+<a href="{% url 'upload_photo' %}">Загрузить новое фото</a>
